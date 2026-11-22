@@ -17,12 +17,12 @@ int main() {
     }
 
     int ans = -1;
-    int total = 0;
-    int idx;
+    ll total = 0;
+    int idx;    
     for(int i = 0; i < n; ++i) {
         total = 0;
         for(int j = 0; j < n - i; ++j) {
-            for(int k = j; k < i - j + 1; ++k) {
+            for(int k = j; k <= i - j + 1; ++k) {
                 total += a[k];
             }
 
