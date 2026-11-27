@@ -7,7 +7,7 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n, s;
+    int n, s;   
     if (!(cin >> n >> s)) return 0;
 
     vector<int> c(n);
