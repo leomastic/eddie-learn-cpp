@@ -5,6 +5,8 @@ using namespace std;
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
+    freopen("MATKHAU.INP", "r", stdin);
+    freopen("MATKHAU.OUT", "w", stdout);
 
     string S;
     cin >> S;

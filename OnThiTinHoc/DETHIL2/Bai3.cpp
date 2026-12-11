@@ -4,6 +4,8 @@ using namespace std;
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
+    freopen("TONGK.INP", "r", stdin);
+    freopen("TONGK.OUT", "w", stdout);
 
     int n;
     long long k;

@@ -6,6 +6,8 @@ ll MOD = (ll)(1e09 + 7);
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
+    freopen("LAPDOI.INP", "r", stdin);
+    freopen("LAPDOI.OUT", "w", stdout);
 
     int n;
     cin >> n;
@@ -24,7 +26,7 @@ int main() {
         }
     }
 
-    ll x = ((t*v) % MOD)*h % MOD;
+    ll x = (1LL * t * v % MOD) * h % MOD;
     cout << x;
 
     return 0;
