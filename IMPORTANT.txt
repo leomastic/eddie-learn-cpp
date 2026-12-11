@@ -1,0 +1,57 @@
+//Sàng SO nguyên TO;
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+const int MAXA = 1000000;
+bool isPrime[MAXA + 1];
+
+// 1. Sàng số nguyên tố tới 10^6
+void sang() {
+    fill(isPrime, isPrime + MAXA + 1, true);
+    isPrime[0] = isPrime[1] = false;
+    
+    for (int i = 2; i * i <= MAXA; ++i) {
+        if (isPrime[i]) {
+            for (int j = i * i; j <= MAXA; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
+}
+
+int main() {
+    // Tối ưu tốc độ nhập xuất (rất quan trọng khi N = 10^5)
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    sang(); // Gọi hàm sàng 1 lần duy nhất
+
+    int n;
+    if (!(cin >> n)) return 0;
+
+    vector<int> primes;
+    for (int i = 0; i < n; ++i) {
+        int x;
+        cin >> x;
+        // Kiểm tra xem x có phải số nguyên tố không với tốc độ O(1)
+        if (isPrime[x]) {
+            primes.push_back(x);
+        }
+    }
+
+    // 2. Sắp xếp tăng dần và xóa các phần tử trùng lặp
+    sort(primes.begin(), primes.end());
+    primes.erase(unique(primes.begin(), primes.end()), primes.end());
+
+    // 3. In kết quả
+    cout << primes.size() << "\n";
+    for (int i = 0; i < primes.size(); ++i) {
+        cout << primes[i] << (i == primes.size() - 1 ? "" : " ");
+    }
+
+    return 0;
+}
