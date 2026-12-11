@@ -8,22 +8,25 @@ int main() {
     int n, k;
     if (!(cin >> n >> k)) return 0;
 
-    vector<int> a(n);
-    for (int i = 0; i < n; ++i) cin >> a[i];
-
-    unordered_map<long long, int> seen;
-
+    vector<pair<int, int>> a(n);
     for (int i = 0; i < n; ++i) {
-        long long needed = (long long)k - a[i];
-        
-        if (seen.count(needed)) {
-            cout << seen[needed] << " " << i << "\n";
+        cin >> a[i].first;
+        a[i].second = i;
+    }
+    sort(a.begin(), a.end());
+
+    int l = 0, r = n - 1;
+    while (l < r) {
+        long long sum = (long long)a[l].first + a[r].first;
+        if (sum == k) {
+            cout << min(a[l].second, a[r].second) << " "
+                 << max(a[l].second, a[r].second) << "\n";
             return 0;
         }
-        
-        seen[a[i]] = i;
+        if (sum < k) ++l;
+        else --r;
     }
 
-    cout << "NaN\n";
+    cout << -1 << "\n";
     return 0;
 }

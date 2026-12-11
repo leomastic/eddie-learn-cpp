@@ -2,15 +2,13 @@
 
 1. Binary search can discard half of the remaining candidates when the answer predicate is monotonic: once it changes from false to true (or true to false), it never changes back. In P3, the predicate is "can the machines produce at least `k` items by time `t`?" It is false for times that are too short and stays true for every longer time.
 
-2. With sorted values and two pointers, if `a[l] + a[r]` is too small, then `a[l]` cannot pair with any value at or before `r`, so discard `l`. If the sum is too large, `a[r]` cannot pair with any value at or after `l`, so discard `r`. For a worked example, use `[1, 2, 4, 7, 11]` with target `9`:
+2. With sorted values and two pointers, if `a[l] + a[r]` is too small, then `a[l]` cannot pair with any value at or before `r`, so discard `l`. If the sum is too large, `a[r]` cannot pair with any value at or after `l`, so discard `r`. For the P4 sample, the values `[8, -3, 5, 2, 9, 10]` sort to `[-3, 2, 5, 8, 9, 10]` with their original indices retained:
 
-   | `l` | `r` | sum |
-   |---:|---:|---:|
-   | 0 | 4 | 12 |
-   | 0 | 3 | 8 |
-   | 1 | 3 | 9 |
+   | `l` | `r` | endpoint values | sum |
+   |---:|---:|:---:|---:|
+   | 0 | 5 | `-3, 10` | 7 |
 
-   The first sum is too large, so move `r` left; the second is too small, so move `l` right. The final pair is `2 + 7 = 9`.
+   The target is `7`, so the pair is found immediately. Those values came from original zero-based indices `1` and `5`, making `1 5` a valid output; the sample's `2 3` is another valid pair. If a sum had been too small, moving `l` right is safe because the current smallest value cannot reach the target with any remaining right endpoint. If too large, moving `r` left is safe because the current largest value cannot reach the target with any remaining left endpoint.
 
 3. A variable window for a sum limit relies on costs being nonnegative: extending the right edge cannot lower the sum, and removing the left edge cannot raise it. With signed values, removing a negative value can raise the sum, and shrinking may throw away a useful start. For example, with `[-5, 10, -5]` and limit `0`, shrinking after the first `-5 + 10` gives up that first element, even though the entire array sums to `0` and is a valid length-3 window.
 

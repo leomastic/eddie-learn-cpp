@@ -1,21 +1,43 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+
 using namespace std;
+
+int n;
+long long k;
+vector<long long> t, b;
+
+bool ok(long long x) {
+    long long s = 0;
+    for (int i = 0; i < n; i++) {
+        long long c = x / t[i];
+        if (c > 0 && b[i] > (k - s) / c) return true;
+        s += c * b[i];
+        if (s >= k) return true;
+    }
+    return false;
+}
 
 int main() {
     ios_base::sync_with_stdio(false);
-    cin.tie(nullptr);
+    cin.tie(NULL);
 
-    long long n, k, l = 1, r = 1e18;
     cin >> n >> k;
-    vector<long long> t(n), b(n);
+    t.resize(n);
+    b.resize(n);
     for (int i = 0; i < n; i++) cin >> t[i] >> b[i];
 
-    while (l < r) {
-        long long m = (l + r) / 2, s = 0;
-        for (int i = 0; i < n && s < k; i++) s += (m / t[i]) * b[i];
-        if (s >= k) r = m;
-        else l = m + 1;
+    long long l = 1, r = 1e18, ans = r;
+    while (l <= r) {
+        long long mid = l + (r - l) / 2;
+        if (ok(mid)) {
+            ans = mid;
+            r = mid - 1;
+        } else {
+            l = mid + 1;
+        }
     }
 
-    cout << l;
+    cout << ans;
+    return 0;
 }
