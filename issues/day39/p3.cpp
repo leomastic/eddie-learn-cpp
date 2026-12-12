@@ -4,6 +4,14 @@ using namespace std;
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
+    if(freopen("PAIRLIMIT.INP", "r", stdin) == nullptr) {
+        perror("PAIRLIMIT.INP");
+        return 1;
+    }
+    if(freopen("PAIRLIMIT.OUT", "w", stdout) == nullptr) {
+        perror("PAIRLIMIT.OUT");
+        return 1;
+    }
 
     int n;
     long long k;
